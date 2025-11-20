@@ -1,0 +1,24 @@
+[
+  {
+    "episode": 5,
+    "network_name": "test_network_5",
+    "robustness": 0.7000000000000001,
+    "efficiency": 0.75,
+    "computational_time": 2.0,
+    "nodes_removed": 10,
+    "final_lcc_size": 75,
+    "initial_lcc_size": 100,
+    "timestamp": 1763442943.2965765
+  },
+  {
+    "episode": 10,
+    "network_name": "test_network_10",
+    "robustness": 0.6000000000000001,
+    "efficiency": 0.7999999999999999,
+    "computational_time": 2.5,
+    "nodes_removed": 20,
+    "final_lcc_size": 50,
+    "initial_lcc_size": 100,
+    "timestamp": 1763442943.2974517
+  }
+]

@@ -1,0 +1,44 @@
+# Example configuration for large graph experiments
+# Optimized for scalability and performance
+
+model:
+  graph_encoder:
+    type: "graphsage"  # GraphSage for large graphs with sampling
+    node_feature_dim: 16
+    embedding_dim: 256
+    num_layers: 4
+    batch_norm: true
+    dropout: 0.15
+  actor_network:
+    hidden_dim: 512
+    num_layers: 3
+    activation: "relu"
+  critic_network:
+    hidden_dim: 512
+    num_layers: 3
+    activation: "relu"
+  shared_encoder: true
+
+training:
+  ppo:
+    lr_actor: 2e-4
+    lr_critic: 5e-4
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_ratio: 0.15
+    entropy_coef: 0.005
+    value_coef: 0.5
+    max_grad_norm: 1.0
+    num_epochs: 5
+    batch_size: 128
+  training:
+    num_episodes: 20000
+    max_steps_per_episode: 200
+    parallel_envs: 16
+    update_frequency: 4096
+    eval_frequency: 2000
+    save_frequency: 10000
+  environment:
+    reward_type: "robustness"
+    max_graph_size: 500
+    min_graph_size: 100

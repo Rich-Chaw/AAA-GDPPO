@@ -1,0 +1,140 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Training Configuration Schema",
+    "description": "Schema for validating training configuration parameters",
+    "type": "object",
+    "properties": {
+      "ppo": {
+        "type": "object",
+        "properties": {
+          "lr_actor": {
+            "type": "number",
+            "minimum": 1e-6,
+            "maximum": 1.0,
+            "description": "Learning rate for actor network"
+          },
+          "lr_critic": {
+            "type": "number",
+            "minimum": 1e-6,
+            "maximum": 1.0,
+            "description": "Learning rate for critic network"
+          },
+          "gamma": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "Discount factor"
+          },
+          "gae_lambda": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "GAE lambda parameter"
+          },
+          "clip_ratio": {
+            "type": "number",
+            "minimum": 0.01,
+            "maximum": 1.0,
+            "description": "PPO clipping ratio"
+          },
+          "entropy_coef": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "Entropy regularization coefficient"
+          },
+          "value_coef": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 10.0,
+            "description": "Value loss coefficient"
+          },
+          "max_grad_norm": {
+            "type": "number",
+            "minimum": 0.1,
+            "maximum": 10.0,
+            "description": "Maximum gradient norm for clipping"
+          },
+          "num_epochs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
+            "description": "Number of epochs per update"
+          },
+          "batch_size": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1024,
+            "description": "Batch size for training"
+          }
+        },
+        "required": ["lr_actor", "lr_critic", "gamma", "gae_lambda", "clip_ratio"],
+        "additionalProperties": false
+      },
+      "training": {
+        "type": "object",
+        "properties": {
+          "num_episodes": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Total number of training episodes"
+          },
+          "max_steps_per_episode": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1000,
+            "description": "Maximum steps per episode"
+          },
+          "parallel_envs": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64,
+            "description": "Number of parallel environments"
+          },
+          "update_frequency": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Steps between policy updates"
+          },
+          "eval_frequency": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Episodes between evaluations"
+          },
+          "save_frequency": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Episodes between model saves"
+          }
+        },
+        "required": ["num_episodes", "max_steps_per_episode"],
+        "additionalProperties": false
+      },
+      "environment": {
+        "type": "object",
+        "properties": {
+          "reward_type": {
+            "type": "string",
+            "enum": ["robustness", "efficiency", "fragmentation"],
+            "description": "Type of reward calculation"
+          },
+          "max_graph_size": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 10000,
+            "description": "Maximum graph size for training"
+          },
+          "min_graph_size": {
+            "type": "integer",
+            "minimum": 5,
+            "maximum": 1000,
+            "description": "Minimum graph size for training"
+          }
+        },
+        "required": ["reward_type"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["ppo", "training", "environment"],
+    "additionalProperties": false
+  }

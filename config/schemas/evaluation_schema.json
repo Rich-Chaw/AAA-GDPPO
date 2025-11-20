@@ -1,0 +1,109 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Evaluation Configuration Schema",
+    "description": "Schema for validating evaluation configuration parameters",
+    "type": "object",
+    "properties": {
+      "metrics": {
+        "type": "object",
+        "properties": {
+          "robustness": {
+            "type": "boolean",
+            "description": "Calculate robustness metrics"
+          },
+          "efficiency": {
+            "type": "boolean",
+            "description": "Calculate efficiency metrics"
+          },
+          "computational_time": {
+            "type": "boolean",
+            "description": "Measure computational time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "baselines": {
+        "type": "object",
+        "properties": {
+          "highest_degree_attack": {
+            "type": "boolean",
+            "description": "Include highest degree attack baseline"
+          },
+          "betweenness_attack": {
+            "type": "boolean",
+            "description": "Include betweenness centrality attack baseline"
+          },
+          "closeness_attack": {
+            "type": "boolean",
+            "description": "Include closeness centrality attack baseline"
+          },
+          "pagerank_attack": {
+            "type": "boolean",
+            "description": "Include PageRank attack baseline"
+          },
+          "random_attack": {
+            "type": "boolean",
+            "description": "Include random attack baseline"
+          }
+        },
+        "additionalProperties": false
+      },
+      "real_networks": {
+        "type": "object",
+        "properties": {
+          "data_dir": {
+            "type": "string",
+            "description": "Directory containing real network data"
+          },
+          "formats": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["edgelist", "gml", "graphml", "json"]
+            },
+            "description": "Supported file formats"
+          },
+          "preprocessing": {
+            "type": "object",
+            "properties": {
+              "remove_self_loops": {
+                "type": "boolean",
+                "description": "Remove self-loops from graphs"
+              },
+              "largest_component_only": {
+                "type": "boolean",
+                "description": "Use only largest connected component"
+              },
+              "relabel_nodes": {
+                "type": "boolean",
+                "description": "Relabel nodes to consecutive integers"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "save_results": {
+            "type": "boolean",
+            "description": "Save evaluation results to file"
+          },
+          "results_dir": {
+            "type": "string",
+            "description": "Directory for saving results"
+          },
+          "export_format": {
+            "type": "string",
+            "enum": ["csv", "json", "xlsx"],
+            "description": "Format for exporting results"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "required": ["metrics"],
+    "additionalProperties": false
+  }

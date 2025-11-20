@@ -1,0 +1,24 @@
+baselines:
+  betweenness_attack: true
+  closeness_attack: true
+  highest_degree_attack: true
+  pagerank_attack: true
+  random_attack: true
+metrics:
+  computational_time: true
+  efficiency: true
+  robustness: true
+output:
+  export_format: csv
+  results_dir: results
+  save_results: true
+real_networks:
+  data_dir: data/real_networks
+  formats:
+  - edgelist
+  - gml
+  - graphml
+  preprocessing:
+    largest_component_only: true
+    relabel_nodes: true
+    remove_self_loops: true

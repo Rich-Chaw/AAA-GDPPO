@@ -1,0 +1,14 @@
+2025-11-18 13:48:45 - IntegrationTest - INFO - Logger initialized for run: 20251118_134845
+2025-11-18 13:48:45 - IntegrationTest - INFO - Episode 1, Step 50: Policy Loss: 0.3500, Value Loss: 0.2200, Entropy: 0.6000, Reward: 12.00, Length: 48
+2025-11-18 13:48:45 - IntegrationTest - INFO - Model checkpoint saved at episode 1: integration_model_ep1.pt
+2025-11-18 13:48:45 - IntegrationTest - INFO - Checkpoint metrics: {'total_reward': 12.0}
+2025-11-18 13:48:45 - IntegrationTest - INFO - Episode 2, Step 100: Policy Loss: 0.3000, Value Loss: 0.1900, Entropy: 0.5000, Reward: 24.00, Length: 51
+2025-11-18 13:48:45 - IntegrationTest - INFO - Model checkpoint saved at episode 2: integration_model_ep2.pt
+2025-11-18 13:48:45 - IntegrationTest - INFO - Checkpoint metrics: {'total_reward': 24.0}
+2025-11-18 13:48:45 - IntegrationTest - INFO - Episode 3, Step 150: Policy Loss: 0.2500, Value Loss: 0.1600, Entropy: 0.4000, Reward: 36.00, Length: 54
+2025-11-18 13:48:45 - IntegrationTest - INFO - Model checkpoint saved at episode 3: integration_model_ep3.pt
+2025-11-18 13:48:45 - IntegrationTest - INFO - Checkpoint metrics: {'total_reward': 36.0}
+2025-11-18 13:48:45 - IntegrationTest - INFO - Progress: 3/10 (30.0%) - Elapsed: 0.0h - Estimated remaining: 0.0h
+2025-11-18 13:48:45 - IntegrationTest - INFO -   status: integration_test_complete
+2025-11-18 13:48:45 - IntegrationTest - INFO - Training metrics saved to O:\My_Codes\GD2026\AAA-GDPPO\tests\integration_test_logs\run_20251118_134845\training_metrics.json
+2025-11-18 13:48:45 - IntegrationTest - INFO - Logger closed

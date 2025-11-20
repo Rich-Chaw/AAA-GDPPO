@@ -1,0 +1,102 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Model Configuration Schema",
+    "description": "Schema for validating model configuration parameters",
+    "type": "object",
+    "properties": {
+      "graph_encoder": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["graphsage", "gin", "s2v"],
+            "description": "Type of graph neural network encoder"
+          },
+          "node_feature_dim": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 1024,
+            "description": "Dimension of input node features"
+          },
+          "embedding_dim": {
+            "type": "integer",
+            "minimum": 8,
+            "maximum": 1024,
+            "description": "Dimension of node embeddings"
+          },
+          "num_layers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Number of GNN layers"
+          },
+          "batch_norm": {
+            "type": "boolean",
+            "description": "Whether to use batch normalization"
+          },
+          "dropout": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0,
+            "description": "Dropout probability"
+          }
+        },
+        "required": ["type", "node_feature_dim", "embedding_dim", "num_layers"],
+        "additionalProperties": false
+      },
+      "actor_network": {
+        "type": "object",
+        "properties": {
+          "hidden_dim": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 1024,
+            "description": "Hidden layer dimension"
+          },
+          "num_layers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Number of hidden layers"
+          },
+          "activation": {
+            "type": "string",
+            "enum": ["relu", "tanh", "sigmoid", "leaky_relu"],
+            "description": "Activation function"
+          }
+        },
+        "required": ["hidden_dim", "num_layers", "activation"],
+        "additionalProperties": false
+      },
+      "critic_network": {
+        "type": "object",
+        "properties": {
+          "hidden_dim": {
+            "type": "integer",
+            "minimum": 16,
+            "maximum": 1024,
+            "description": "Hidden layer dimension"
+          },
+          "num_layers": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5,
+            "description": "Number of hidden layers"
+          },
+          "activation": {
+            "type": "string",
+            "enum": ["relu", "tanh", "sigmoid", "leaky_relu"],
+            "description": "Activation function"
+          }
+        },
+        "required": ["hidden_dim", "num_layers", "activation"],
+        "additionalProperties": false
+      },
+      "shared_encoder": {
+        "type": "boolean",
+        "description": "Whether actor and critic share the graph encoder"
+      }
+    },
+    "required": ["graph_encoder", "actor_network", "critic_network"],
+    "additionalProperties": false
+  }

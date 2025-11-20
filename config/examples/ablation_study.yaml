@@ -1,0 +1,44 @@
+# Example configuration for ablation studies
+# Testing different components and hyperparameters
+
+model:
+  graph_encoder:
+    type: "gin"  # GIN for expressive representations
+    node_feature_dim: 12
+    embedding_dim: 128
+    num_layers: 3
+    batch_norm: false  # Test without batch norm
+    dropout: 0.0  # Test without dropout
+  actor_network:
+    hidden_dim: 256
+    num_layers: 2
+    activation: "tanh"  # Different activation
+  critic_network:
+    hidden_dim: 256
+    num_layers: 2
+    activation: "tanh"
+  shared_encoder: false  # Test separate encoders
+
+training:
+  ppo:
+    lr_actor: 3e-4
+    lr_critic: 1e-3
+    gamma: 0.99
+    gae_lambda: 1.0  # Test without GAE
+    clip_ratio: 0.3  # Higher clipping
+    entropy_coef: 0.0  # Test without entropy regularization
+    value_coef: 1.0  # Higher value coefficient
+    max_grad_norm: 0.5
+    num_epochs: 1  # Single epoch updates
+    batch_size: 64
+  training:
+    num_episodes: 10000
+    max_steps_per_episode: 100
+    parallel_envs: 8
+    update_frequency: 2048
+    eval_frequency: 1000
+    save_frequency: 5000
+  environment:
+    reward_type: "efficiency"  # Different reward type
+    max_graph_size: 120
+    min_graph_size: 30

@@ -1,0 +1,44 @@
+[
+  {
+    "episode": 1,
+    "step": 50,
+    "policy_loss": 0.35000000000000003,
+    "value_loss": 0.22,
+    "entropy": 0.6,
+    "total_reward": 12.0,
+    "episode_length": 48,
+    "learning_rate": 0.0003,
+    "clip_fraction": null,
+    "explained_variance": null,
+    "grad_norm": null,
+    "timestamp": 1763546474.6079178
+  },
+  {
+    "episode": 2,
+    "step": 100,
+    "policy_loss": 0.30000000000000004,
+    "value_loss": 0.19,
+    "entropy": 0.49999999999999994,
+    "total_reward": 24.0,
+    "episode_length": 51,
+    "learning_rate": 0.0003,
+    "clip_fraction": null,
+    "explained_variance": null,
+    "grad_norm": null,
+    "timestamp": 1763546474.6097019
+  },
+  {
+    "episode": 3,
+    "step": 150,
+    "policy_loss": 0.25,
+    "value_loss": 0.16,
+    "entropy": 0.3999999999999999,
+    "total_reward": 36.0,
+    "episode_length": 54,
+    "learning_rate": 0.0003,
+    "clip_fraction": null,
+    "explained_variance": null,
+    "grad_norm": null,
+    "timestamp": 1763546474.6117039
+  }
+]

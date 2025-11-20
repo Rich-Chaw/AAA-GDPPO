@@ -1,0 +1,16 @@
+actor_network:
+  activation: relu
+  hidden_dim: 256
+  num_layers: 2
+critic_network:
+  activation: relu
+  hidden_dim: 256
+  num_layers: 2
+graph_encoder:
+  batch_norm: true
+  dropout: 0.1
+  embedding_dim: 128
+  node_feature_dim: 16
+  num_layers: 3
+  type: graphsage
+shared_encoder: true

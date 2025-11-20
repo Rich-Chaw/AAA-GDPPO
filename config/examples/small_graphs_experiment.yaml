@@ -1,0 +1,44 @@
+# Example configuration for small graph experiments
+# Suitable for quick testing and development
+
+model:
+  graph_encoder:
+    type: "s2v"  # Structure2Vec for small graphs
+    node_feature_dim: 8
+    embedding_dim: 64
+    num_layers: 2
+    batch_norm: true
+    dropout: 0.1
+  actor_network:
+    hidden_dim: 128
+    num_layers: 2
+    activation: "relu"
+  critic_network:
+    hidden_dim: 128
+    num_layers: 2
+    activation: "relu"
+  shared_encoder: true
+
+training:
+  ppo:
+    lr_actor: 5e-4
+    lr_critic: 1e-3
+    gamma: 0.95
+    gae_lambda: 0.9
+    clip_ratio: 0.2
+    entropy_coef: 0.02
+    value_coef: 0.5
+    max_grad_norm: 0.5
+    num_epochs: 3
+    batch_size: 32
+  training:
+    num_episodes: 5000
+    max_steps_per_episode: 50
+    parallel_envs: 4
+    update_frequency: 1024
+    eval_frequency: 500
+    save_frequency: 2500
+  environment:
+    reward_type: "robustness"
+    max_graph_size: 50
+    min_graph_size: 20
